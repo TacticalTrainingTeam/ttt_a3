@@ -105,7 +105,7 @@ Rückgabewert: keiner
 
 Lässt eine Flak dauerhaft in den Himmel feuern. Die Flak braucht beim Start einen Richtschützen. Das Feuer endet, wenn die Flak zerstört ist, der Richtschütze stirbt oder aussteigt, oder mit [`ttt_common_fnc_stopFlakFire`](#tttcommonfncstopflakfire). Auf dem Server ausführen, z.B. in einem Trigger mit **Nur Server**.
 
-Die Besatzung der Flak bleibt dafür auf dem Server und wird nicht an den [Headless Client](/de/technik/headless-client) abgegeben, auch nicht nach `ttt_common_fnc_stopFlakFire`.
+Läuft ein [Headless Client](/de/technik/headless-client), bei der Gruppe des Richtschützen in den Attributen unter **ACE-Optionen** das Häkchen **Headless Blacklist** setzen. Sonst feuert die Flak nicht.
 
 ```sqf
 handle_01 = [flak_01] call ttt_common_fnc_doFlakFire;

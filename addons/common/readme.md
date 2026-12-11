@@ -55,7 +55,7 @@ Autor laut Original: Timi007 (Sitze), Mishkar und Timi007 (Karten-Aktion).
 
 `doFlakFire` erzeugt pro Flak eine `Logic`-Einheit in einer eigenen `sideLogic`-Gruppe als Ziel und versetzt sie in einem CBA-PFH (Intervall 6-15 s) zufällig über die Flak, auf die dann `doSuppressiveFire` befohlen wird. Ein `Reloaded`-EH füllt die Munition auf.
 
-`doSuppressiveFire` und `setVehicleAmmo` brauchen ein lokales Argument, und `Reloaded` feuert nur, wo die Flak lokal ist. Da alles auf dem Server läuft, setzt `doFlakFire` `acex_headless_blacklist` auf die Gruppe des Richtschützen und holt sie per `setGroupOwner 2` zurück, falls ACE Headless sie schon abgegeben hat. Die Sperre bleibt nach `stopFlakFire` bestehen, weil die Gruppe sonst mitten in der Mission den Rechner wechseln würde.
+`doSuppressiveFire` und `setVehicleAmmo` brauchen ein lokales Argument, und `Reloaded` feuert nur, wo die Flak lokal ist. Da alles auf dem Server läuft, muss die Besatzung auf dem Server bleiben. Gesperrt wird sie bewusst nicht automatisch, sondern vom Missionsbauer per ACE-Attribut **Headless Blacklist** (Hinweis in der Nutzerdoku).
 
 Der Zustand `[pfhHandle, target, reloadedEhId]` liegt serverseitig in `ttt_common_flakFire` auf der Flak. Darüber verhindert `doFlakFire` doppelte Starts, und `stopFlakFire` räumt PFH, EH und Ziel auf. Der PFH ruft `stopFlakFire` selbst auf, sobald Flak oder Richtschütze tot sind. Wird die Flak gelöscht, entfernt er nur sich und das Ziel (Variable und EH verschwinden mit dem Objekt).
 

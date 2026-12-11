@@ -24,7 +24,7 @@ Die frühere globale Aussperrung (`Redd_counterFire`/`Redd_positionFire` + globa
 - Der "beschäftigt"-Zustand wird direkt auf den feindlichen Geschützen der jeweiligen Gruppe gespeichert (`QGVAR(busy)`), sodass nur diese konkrete Gruppe für die Dauer ihres eigenen Gegenfeuers blockiert ist.
 - Der Schusszähler ist ein lokales Array (`_shotsFired = [0]`), das per Referenz durch `fnc_fireMission.sqf` gereicht und dort mutiert wird — keine globale Variable mehr, daher können mehrere Feuermissionen (verschiedener Paare oder auch `fnc_positionFire.sqf`) parallel laufen, ohne sich gegenseitig zu beeinflussen.
 
-Die Feuermissionen laufen auf dem Server, `doArtilleryFire` und `setVehicleAmmo` brauchen aber ein lokales Argument. Feindliche Geschütze müssen deshalb auf dem Server bleiben (ACE-Attribut **Headless Blacklist**); die Nutzerdoku weist darauf hin. Eine automatische Sperre wie bei `common_fnc_doFlakFire` gibt es hier (noch) nicht.
+Die Feuermissionen laufen auf dem Server, `doArtilleryFire` und `setVehicleAmmo` brauchen aber ein lokales Argument. Feindliche Geschütze müssen deshalb auf dem Server bleiben (ACE-Attribut **Headless Blacklist**); die Nutzerdoku weist darauf hin. Gesperrt wird bewusst nicht automatisch, sondern vom Missionsbauer.
 
 `fnc_positionFire.sqf` behält seine öffentliche Parameter-Signatur bei; `fnc_counterFire.sqf` ist weiterhin manuell nutzbar, der frühere optionale Radar-Parameter wurde jedoch entfernt (siehe `docs/ttt-a3/funktional/counterari.md`).
 

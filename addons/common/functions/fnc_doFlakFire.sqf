@@ -3,8 +3,8 @@
  * Authors: Reimchen, Andx
  * Erstellt eine GameLogic als Ziel und die lässt die Flak auf dieses feuern.
  * Endet automatisch, sobald Flak oder Richtschütze ausfallen, oder per ttt_common_fnc_stopFlakFire.
- * Holt die Gruppe des Richtschützen auf den Server und sperrt sie für den Headless Client (bleibt auch nach
- * stopFlakFire gesperrt).
+ * Läuft auf dem Server und funktioniert nur, solange die Besatzung der Flak dort lokal ist: bei einem Headless
+ * Client die Gruppe des Richtschützen per ACE-Attribut "Headless Blacklist" sperren.
  *
  * Arguments:
  * 0: Flak <OBJECT>
@@ -28,16 +28,8 @@ if (_existing isNotEqualTo []) exitWith {
     _existing select 0
 };
 
-// doSuppressiveFire, setVehicleAmmo and the Reloaded EH only work where the flak is local, but this runs on the
-// server: keep the crew off the headless client, and take it back if it was already transferred
-private _crewGroup = group gunner _unit;
-if (!isNull _crewGroup) then {
-    _crewGroup setVariable ["acex_headless_blacklist", true];
-    if (!local gunner _unit) then {
-        _crewGroup setGroupOwner 2;
-    };
-};
-
+// doSuppressiveFire, setVehicleAmmo and the Reloaded EH only work where the flak is local, so the crew has to be
+// blacklisted from the headless client by the mission maker (documented, not done here on purpose)
 //create a group to add the target to
 private _group = createGroup sideLogic;
 // deleteGroup right after deleteVehicle fails because the unit only leaves its group at end of frame
