@@ -59,7 +59,12 @@ if (!isServer) exitWith {};
 
 // Wait for initial player wave to finish loading
 [{
-    private _players = allPlayers;
+    // allPlayers also returns virtual entities (Zeus, spectator, headless client). They carry
+    // nothing but sit in their own groups, so they would only inflate the group divisor below.
+    // HeadlessClient_F is checked on its own in case a mod doesn't inherit it from VirtualMan_F.
+    private _players = allPlayers select {
+        !(_x isKindOf "VirtualMan_F") && {!(_x isKindOf "HeadlessClient_F")}
+    };
     private _playerCount = count _players;
 
     if (_playerCount == 0) exitWith {
@@ -80,9 +85,15 @@ if (!isServer) exitWith {};
         private _grp = group _x;
         _groups pushBackUnique _grp;
 
+        // magazinesAmmoFull lists every magazine once, including the ones loaded into a weapon
+        // (magazines leaves those out). A magazine loaded into a disposable launcher is skipped:
+        // the launcher is stocked as a whole weapon below and already comes with it.
         {
-            _magAcc set [_x, (_magAcc getOrDefault [_x, 0]) + 1];
-        } forEach (magazines _x);
+            _x params ["_magazineClass", "", "_loaded", "", "_location"];
+            if (!_loaded || {[_location] call FUNC(resolveDisposableLauncher) isEqualTo ""}) then {
+                _magAcc set [_magazineClass, (_magAcc getOrDefault [_magazineClass, 0]) + 1];
+            };
+        } forEach (magazinesAmmoFull _x);
 
         // Medical items are excluded here - they already have their own
         // dedicated crates (medical_alpha/bravo/charlie), so counting them
