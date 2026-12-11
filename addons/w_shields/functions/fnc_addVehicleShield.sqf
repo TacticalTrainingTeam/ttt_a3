@@ -44,7 +44,8 @@ _rotors params [
     [ "_preventVRotorKill",   true,          [true]      ]
 ];
 
-_target setVariable [QGVAR(hasVHS), true, true];
+// Local only: this runs on every machine (see XEH_postInit.sqf), so each one already sets its own copy
+_target setVariable [QGVAR(hasVHS), true];
 _target setVariable [QGVAR(preventFuelDrain), _preventFuelDrain];
 _target setVariable [QGVAR(preventHRotorKill), _preventHRotorKill];
 _target setVariable [QGVAR(preventVRotorKill), _preventVRotorKill];
@@ -79,9 +80,9 @@ private _allRegHPs = [];
     }
 } forEach _allHitPoints;
 
-_target setVariable [QGVAR(allRegHP), _allRegHPs, true];
-_target setVariable [QGVAR(allCritHP), _allCritHPs, true];
-_target setVariable [QGVAR(hitHash), createHashMap, true];
+_target setVariable [QGVAR(allRegHP), _allRegHPs];
+_target setVariable [QGVAR(allCritHP), _allCritHPs];
+_target setVariable [QGVAR(hitHash), createHashMap];
 
 //Strip competing HandleDamage handlers (eg. ace_vehicle_damage) so ours ends up as the sole/last one - see param 4 above
 if (_prune) then {_target removeAllEventHandlers "HandleDamage";};

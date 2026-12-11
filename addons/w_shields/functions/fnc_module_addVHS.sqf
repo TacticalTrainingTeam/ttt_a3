@@ -24,7 +24,8 @@ deleteVehicle _logic;
 
 if (_target getVariable [QGVAR(hasVHS), false]) exitWith { [LLSTRING(hintAlreadyShielded)] call ace_zeus_fnc_showMessage; };
 
-[QGVAR(addVehicleShield), [_target]] call CBA_fnc_globalEventJIP;
+// Vehicle as JIP ID: the queued event is dropped once the vehicle is deleted
+[QGVAR(addVehicleShield), [_target], _target] call CBA_fnc_globalEventJIP;
 
 //Shown locally, not from the broadcasted event - ace_zeus_fnc_showMessage only renders on the machine with the curator display open
 [LLSTRING(hintVehicleShieldAdded)] call ace_zeus_fnc_showMessage;

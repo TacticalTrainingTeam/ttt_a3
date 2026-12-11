@@ -66,7 +66,7 @@ if (!isServer) exitWith {};
         INFO("No players found during loadout scan");
         GVAR(db) = createHashMap;
         GVAR(db_init) = true;
-        [QGVAR(dbUpdated), [[]]] call CBA_fnc_globalEvent;
+        [QGVAR(dbUpdated), [[]], QGVAR(dbUpdated)] call CBA_fnc_globalEventJIP;
         [QGVAR(dbReady), []] call CBA_fnc_localEvent;
     };
 
@@ -161,7 +161,9 @@ if (!isServer) exitWith {};
     // nothing to fill them without a round trip to the server. HashMaps
     // aren't natively network-transparent, so it's flattened to an array of
     // [key, value] pairs and rebuilt with createHashMapFromArray on the client.
-    [QGVAR(dbUpdated), [GVAR(db) toArray false]] call CBA_fnc_globalEvent;
+    // JIP with a fixed ID: late joiners get the database too, and a rebuild replaces
+    // the queued copy instead of adding another one.
+    [QGVAR(dbUpdated), [GVAR(db) toArray false], QGVAR(dbUpdated)] call CBA_fnc_globalEventJIP;
 
     // Local, server-only signal for mission scripts that want to call
     // spawnCrate as soon as it's safe to do so, without listening to the
