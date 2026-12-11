@@ -23,11 +23,13 @@ params [
 
 if (isNull _target) exitWith {false};
 
+// Cleared before the index check, so an add from the same frame (handler not added yet) is cancelled too
+_target setVariable [QGVAR(hasVHS), false];
+
 private _ehIndex = _target getVariable [QGVAR(vhsEHIndex), -1];
 if (_ehIndex == -1) exitWith {false};
 
 _target removeEventHandler ["HandleDamage", _ehIndex];
 _target setVariable [QGVAR(vhsEHIndex), -1];
-_target setVariable [QGVAR(hasVHS), false];
 
 true

@@ -12,11 +12,10 @@ class Cfg3DEN {
                         property = QGVAR(addVehicleShield);
                         control = "Checkbox";
 
-                        // The expression runs wherever the object initializes, so only the server dispatches: one JIP event
-                        // per vehicle, dropped from the JIP queue once the vehicle is deleted (object as JIP ID)
+                        // The expression runs wherever the object initializes, so only the server dispatches
                         expression = QUOTE(
                             if (_value && {isServer} && {!is3DEN}) then {
-                                [ARR_3(QQGVAR(addVehicleShield),[_this],_this)] call CBA_fnc_globalEventJIP;
+                                [_this] call FUNC(shieldVehicle);
                             });
                         defaultValue = 0;
 

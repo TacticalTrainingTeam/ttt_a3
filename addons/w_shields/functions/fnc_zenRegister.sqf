@@ -30,8 +30,7 @@ private _vehicleShield = [
     "\a3\Missions_F_Beta\data\img\iconMPTypeDefense_ca.paa",
     {
         params ["", "", "", "", "", "_hoveredEntity"];
-        // Vehicle as JIP ID: the queued event is dropped once the vehicle is deleted
-        [QGVAR(addVehicleShield), [_hoveredEntity], _hoveredEntity] call CBA_fnc_globalEventJIP;
+        [_hoveredEntity] call FUNC(shieldVehicle);
         //Shown locally, not from the broadcasted event - ace_zeus_fnc_showMessage only renders on the machine with the curator display open
         [LLSTRING(hintVehicleShieldAdded)] call ace_zeus_fnc_showMessage;
     },
