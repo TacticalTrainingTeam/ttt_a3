@@ -29,7 +29,9 @@ private _isZeus = !isNull (findDisplay 312);
 
 private _playersInSpectator = call ace_spectator_fnc_players;
 
-if (!hasInterface || _isZeus || _player in _playersInSpectator) exitWith {false};
+// The dedicated server has no interface but must still save: HandleDisconnect only fires there.
+// Headless clients have neither and never own a player to save.
+if ((!hasInterface && {!isServer}) || _isZeus || _player in _playersInSpectator) exitWith {false};
 
 // loadoutNamespace is created and broadcast once by the server at mission start; on the (rare)
 // chance this runs before a client has received it, retry once instead of hitting
@@ -52,7 +54,8 @@ private _loadout = [_player] call CBA_fnc_getLoadout;
 
 GVAR(loadoutNamespace) setVariable [_uid, _loadout, true];
 
-if (_updateDiary) then {
+// The diary entry belongs to the player's own machine; a server-side disconnect save has none to update
+if (_updateDiary && {hasInterface}) then {
     [_loadout] call FUNC(updateDiary);
 };
 
