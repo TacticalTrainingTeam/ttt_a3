@@ -105,6 +105,8 @@ Rückgabewert: keiner
 
 Lässt eine Flak dauerhaft in den Himmel feuern. Die Flak braucht beim Start einen Richtschützen. Das Feuer endet, wenn die Flak zerstört ist, der Richtschütze stirbt oder aussteigt, oder mit [`ttt_common_fnc_stopFlakFire`](#tttcommonfncstopflakfire). Auf dem Server ausführen, z.B. in einem Trigger mit **Nur Server**.
 
+Die Besatzung der Flak bleibt dafür auf dem Server und wird nicht an den [Headless Client](/de/technik/headless-client) abgegeben, auch nicht nach `ttt_common_fnc_stopFlakFire`.
+
 ```sqf
 handle_01 = [flak_01] call ttt_common_fnc_doFlakFire;
 ```
@@ -133,6 +135,8 @@ Rückgabewert: keiner
 
 Setzt die Fähigkeiten einer KI-Einheit einzeln. Alle Werte von 0 bis 1.
 
+Wirkt nur auf dem Rechner, auf dem die Einheit gerade läuft. In der Init-Zeile der Einheit funktioniert das immer. Aus einem Server-Skript wirkt es nicht bei KI, die schon an den [Headless Client](/de/technik/headless-client) abgegeben wurde.
+
 ```sqf
 [ai_01, 0.45, 0.45, 0.25, 0.25, 0.25, 0.45, 0.45, 0.45, 0.45] call ttt_common_fnc_setAISkill;
 ```
@@ -155,6 +159,8 @@ Rückgabewert: keiner
 ## `ttt_common_fnc_setAISkillLevel`
 
 Setzt die Fähigkeiten einer KI-Einheit über eine Stufe. Die Werte werden zufällig aus der Spanne der Stufe gewählt, die Zielwerte liegen immer 0,2 darunter.
+
+Wie bei `ttt_common_fnc_setAISkill` gilt: In der Init-Zeile der Einheit aufrufen, nicht aus einem Server-Skript für KI auf dem [Headless Client](/de/technik/headless-client).
 
 ```sqf
 [ai_01, "Recruit"] call ttt_common_fnc_setAISkillLevel;
