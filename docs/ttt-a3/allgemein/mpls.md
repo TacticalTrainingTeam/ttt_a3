@@ -69,4 +69,4 @@ Rückgabewert: BOOL, `true` bei Erfolg
 | Event | Wann | Parameter | Lokalität |
 | --- | --- | --- | --- |
 | `ttt_mpls_API_loadoutApplied` | Ein gespeichertes Loadout wurde dem Spieler gegeben | `_player, _newLoadout, _oldLoadout` | lokal |
-| `ttt_mpls_API_loadoutSaved` | Das Loadout des Spielers wurde gespeichert | `_player, _loadout` | lokal |
+| `ttt_mpls_API_loadoutSaved` | Das Loadout des Spielers wurde gespeichert | `_player, _loadout` | lokal – beim Verlassen des Servers auf dem Server |
