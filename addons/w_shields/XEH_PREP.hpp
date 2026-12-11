@@ -9,4 +9,5 @@ PREP(removeBuildingShield);
 PREP(removeVehicleShield);
 PREP(setBuildingDoorStates);
 PREP(setWindowGlass);
+PREP(shieldVehicle);
 PREP(zenRegister);

@@ -81,6 +81,10 @@
             <English>Buildingshield added.</English>
             <German>Gebäudeschild hinzugefügt.</German>
         </Key>
+        <Key ID="STR_ttt_W_Shields_hintNoVehicle">
+            <English>Place the module on a vehicle.</English>
+            <German>Das Modul muss auf ein Fahrzeug gesetzt werden.</German>
+        </Key>
         <Key ID="STR_ttt_W_Shields_hintVehicleShieldAdded">
             <English>Vehicleshield added.</English>
             <German>Fahrzeugschild hinzugefügt.</German>

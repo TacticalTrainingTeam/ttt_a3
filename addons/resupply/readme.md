@@ -49,6 +49,12 @@ geleert, damit sie keine veralteten Einträge behält.
 Auf Clients leitet die Funktion per `QGVAR(rebuildDatabase)`-Server-Event an den
 Server weiter. Nach Abschluss gehen wie beim ersten Scan `QGVAR(dbUpdated)`
 (Clients) und `QGVAR(dbReady)` (Server) raus - `dbReady` feuert also erneut.
+`dbUpdated` ist ein JIP-Event mit fester ID (`QGVAR(dbUpdated)`): Spieler, die
+später beitreten, bekommen die Datenbank ebenfalls, und ein Neuaufbau ersetzt
+den gespeicherten Eintrag, statt einen weiteren anzulegen. Preis dafür: Bereits
+verbundene Clients bekommen die Datenbank pro Scan zweimal, einmal als Event und
+einmal über die (öffentliche) JIP-Queue von CBA. Da das nur beim Missionsstart
+und beim manuellen Neuaufbau passiert, ist das bewusst in Kauf genommen.
 
 ## Kisten-Platzierung (`fnc_spawnCrate`)
 
