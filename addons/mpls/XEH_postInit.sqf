@@ -1,16 +1,5 @@
 #include "script_component.hpp"
 
-if (isServer) then {
-    [
-        {
-            // start the save Loop
-            call FUNC(initSave);
-        },
-        [],
-        TIME_SAVE_START
-    ] call CBA_fnc_waitAndExecute;
-};
-
 // Below this line only for player machines
 if (!hasInterface) exitWith {};
 

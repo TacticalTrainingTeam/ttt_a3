@@ -2,8 +2,7 @@
 /*
  * Authors: Andx
  * Manually saves a player's current loadout to a separate "snapshot" slot, distinct from the
- * regular auto-saved one (which fnc_initSave.sqf overwrites every TIME_SAVE_INTERVAL and on
- * respawn/disconnect). Used by the ZEN "Make Loadout Snapshot" action so a curator-triggered
+ * regular auto-saved one (which is overwritten on respawn/disconnect). Used by the ZEN "Make Loadout Snapshot" action so a curator-triggered
  * save survives the next auto-save instead of being silently overwritten by it.
  *
  * Arguments:
