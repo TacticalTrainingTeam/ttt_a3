@@ -1,7 +1,11 @@
 # TTT Nachschub
 
 Scannt bei Missionsstart die Ausrüstung aller Spieler und baut daraus pro
-Kategorie eine Item-Datenbank auf (gemittelt pro Gruppe mit Spielern). Darauf
+Kategorie eine Item-Datenbank auf (gemittelt pro Gruppe mit Spielern). Pro
+Klasse gilt `round(Anzahl bei allen Spielern / Anzahl Gruppen * quantityMultiplier)`.
+Virtuelle Einheiten aus `allPlayers` (Zeus, Zuschauer, Headless Client,
+`VirtualMan_F`) werden vorher herausgefiltert, weil sie nichts tragen, aber in
+eigenen Gruppen sitzen und den Teiler sonst vergrößern. Darauf
 aufbauend können Missionsbauer typisierte Nachschubkisten anfordern lassen -
 über eine ACE-Aktion an vorplatzierten Depot-Objekten, über Zeus-Module oder
 (falls Zeus Enhanced geladen ist) über das ZEN-Kontextmenü, siehe
@@ -14,7 +18,10 @@ für Kistentypen, Einstellungen und die Nutzung durch Missionsbauer.
 
 Die Items werden bei Missionsstart aus der Ausrüstung der Spieler klassifiziert:
 
-- `magazines _unit` - Einordnung anhand der CfgAmmo-Hierarchie der Munition:
+- `magazinesAmmoFull _unit` - zählt auch Magazine, die in einer Waffe stecken
+  (`magazines` lässt die weg). Ausgenommen ist das Magazin in einer
+  Einwegwaffe (siehe `weapons _unit` unten), weil die Waffe selbst schon
+  geladen in die Kiste kommt. Einordnung anhand der CfgAmmo-Hierarchie der Munition:
   - `RocketBase` / `MissileBase` → Panzerabwehr
   - `MineBase` / `BombCore` → Sprengstoff
   - `Grenade` (Wurfgranaten, z. B. `GrenadeHand`) / `GrenadeBase` (Unterlaufgranaten,
