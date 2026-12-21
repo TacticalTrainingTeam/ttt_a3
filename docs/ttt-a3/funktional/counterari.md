@@ -34,6 +34,10 @@ Beide Module liegen im Editor unter **Module > Unterstützung**.
 
 Es können beliebig viele solcher Paare auf einer Karte stehen, jedes Paar arbeitet für sich.
 
+> [!WARNING] Headless Client
+>
+> Das Gegenfeuer wird vom Server befohlen und funktioniert nur, solange die feindlichen Geschütze auf dem Server bleiben. Läuft ein [Headless Client](/de/technik/headless-client), bei den Gruppen der feindlichen Geschütze in den Attributen unter **ACE-Optionen** das Häkchen **Headless Blacklist** setzen.
+
 Attribute des Moduls **Freundl. Artillerie**:
 
 | Attribut | Standard | Beschreibung |
