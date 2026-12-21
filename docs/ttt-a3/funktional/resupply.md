@@ -28,7 +28,7 @@ Kompatibilität: "Arma 3 ✅ · Reforger ❌"
 
 ## Kistentypen
 
-5 Sekunden nach Missionsstart liest der Server die Ausrüstung aller Spieler ein und mittelt sie pro Gruppe. Daraus werden die Kisten befüllt.
+5 Sekunden nach Missionsstart liest der Server die Ausrüstung aller Spieler ein und mittelt sie pro Gruppe. Daraus werden die Kisten befüllt: Eine Kiste enthält ungefähr so viel, wie eine durchschnittliche Gruppe dabeihat, inklusive der Magazine, die in den Waffen stecken. Zeus-, Zuschauer- und Headless-Client-Plätze zählen nicht mit. Wer mehr will, stellt den Mengenmultiplikator höher.
 
 | Typ | Inhalt |
 | --- | --- |
