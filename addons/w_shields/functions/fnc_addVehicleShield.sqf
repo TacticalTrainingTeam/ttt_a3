@@ -3,6 +3,8 @@
  * Author: [W] Miller
  * Fügt einem Fahrzeug ein Vehicle Shield hinzu-
  * Kritische Komponenten sind immer noch angreifbar.
+ * Wirkt nur auf der Maschine, auf der die Funktion läuft. Um ein Fahrzeug auf allen Maschinen (inkl. JIP) zu
+ * schützen, ttt_w_shields_fnc_shieldVehicle verwenden.
  *
  * Arguments:
  * 0:
@@ -27,7 +29,7 @@
  * None
  *
  * Example:
- * [Vehicle, false, [false,false], false] call Framework_shield_fnc_addVehicleShield;
+ * [_vehicle, false, [false,false], false] call ttt_w_shields_fnc_addVehicleShield; // only on this machine
  *
  * Public: No
  */
@@ -44,7 +46,11 @@ _rotors params [
     [ "_preventVRotorKill",   true,          [true]      ]
 ];
 
-_target setVariable [QGVAR(hasVHS), true, true];
+// A second add (e.g. a replayed JIP event) would otherwise leave two HandleDamage handlers on the vehicle
+if (_target getVariable [QGVAR(hasVHS), false]) exitWith {};
+
+// Local only: this runs on every machine (see XEH_postInit.sqf), so each one already sets its own copy
+_target setVariable [QGVAR(hasVHS), true];
 _target setVariable [QGVAR(preventFuelDrain), _preventFuelDrain];
 _target setVariable [QGVAR(preventHRotorKill), _preventHRotorKill];
 _target setVariable [QGVAR(preventVRotorKill), _preventVRotorKill];
@@ -79,9 +85,9 @@ private _allRegHPs = [];
     }
 } forEach _allHitPoints;
 
-_target setVariable [QGVAR(allRegHP), _allRegHPs, true];
-_target setVariable [QGVAR(allCritHP), _allCritHPs, true];
-_target setVariable [QGVAR(hitHash), createHashMap, true];
+_target setVariable [QGVAR(allRegHP), _allRegHPs];
+_target setVariable [QGVAR(allCritHP), _allCritHPs];
+_target setVariable [QGVAR(hitHash), createHashMap];
 
 //Strip competing HandleDamage handlers (eg. ace_vehicle_damage) so ours ends up as the sole/last one - see param 4 above
 if (_prune) then {_target removeAllEventHandlers "HandleDamage";};
@@ -90,6 +96,9 @@ if (_prune) then {_target removeAllEventHandlers "HandleDamage";};
 INFO_2("Init GrpW VHS für Fahrzeug %1 | Typ %2",_target,typeOf _target);
 [{
     params ["_target"];
+
+    // Shield removed again within the same frame: don't add the handler after all
+    if (isNull _target || {!(_target getVariable [QGVAR(hasVHS), false])}) exitWith {};
 
     private _ehIndex = _target addEventHandler [
         "HandleDamage",

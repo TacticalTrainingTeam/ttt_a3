@@ -57,6 +57,24 @@ Haupt- und Heckrotor bleiben heil, und der Motor fällt aus, wenn die Hülle das
 
 Das Zeus-Kontextmenü braucht Zeus Enhanced.
 
+# Funktionen
+
+## `ttt_w_shields_fnc_shieldVehicle`
+
+Gibt einem Fahrzeug ein Fahrzeugschild oder nimmt es wieder weg – für alle Spieler, auch für die, die später beitreten. Kann auf jedem Rechner aufgerufen werden.
+
+```sqf
+[meinFahrzeug] call ttt_w_shields_fnc_shieldVehicle;        // Schild hinzufügen
+[meinFahrzeug, false] call ttt_w_shields_fnc_shieldVehicle; // Schild entfernen
+```
+
+| # | Argument | Typ | Optional | Standard |
+| - | --- | --- | --- | --- |
+| 0 | Fahrzeug | OBJECT | Nein | - |
+| 1 | Schild hinzufügen (`true`) oder entfernen (`false`) | BOOL | Ja | `true` |
+
+Rückgabewert: BOOL, `true` wenn das Fahrzeug gültig war
+
 # Events
 
 | Event | Wann | Parameter | Lokalität |

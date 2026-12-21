@@ -16,7 +16,8 @@
 */
 
 [CSTRING(category_effects), CSTRING(condensedBreathModule_displayName), {
-    [QGVAR(condensedBreathInit), []] call CBA_fnc_globalEventJIP;
+    // Fixed JIP ID: placing the module again replaces the queued event instead of stacking another one
+    [QGVAR(condensedBreathInit), [], QGVAR(condensedBreathInit)] call CBA_fnc_globalEventJIP;
 }, "\a3\Modules_F_Curator\Data\portraitSmoke_ca.paa"] call zen_custom_modules_fnc_register;
 
 [CSTRING(category_environment), CSTRING(stormModule_displayName), {

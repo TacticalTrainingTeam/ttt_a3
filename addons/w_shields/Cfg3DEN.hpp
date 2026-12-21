@@ -12,11 +12,10 @@ class Cfg3DEN {
                         property = QGVAR(addVehicleShield);
                         control = "Checkbox";
 
+                        // The expression runs wherever the object initializes, so only the server dispatches
                         expression = QUOTE(
-                            if (_value) then {
-                                [ARR_2([ARR_4(_this,false,[ARR_2(true,true)],true)],FUNC(addVehicleShield))] call EFUNC(common,callGlobalFnc);
-                            } else {
-                                [ARR_2([_this],FUNC(removeVehicleShield))] call EFUNC(common,callGlobalFnc);
+                            if (_value && {isServer} && {!is3DEN}) then {
+                                [_this] call FUNC(shieldVehicle);
                             });
                         defaultValue = 0;
 
