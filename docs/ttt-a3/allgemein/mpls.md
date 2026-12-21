@@ -1,8 +1,8 @@
 ---
 title: Missionspersistentes Loadout-System
 description: >-
-  Speichert das Loadout jedes Spielers bei Respawn und Disconnect und gibt es
-  bei Respawn und Wiederbeitritt zurück.
+  Speichert das Loadout jedes Spielers beim Tod und beim Verlassen des Servers
+  und gibt es bei Respawn und Wiederbeitritt zurück.
 published: true
 tags:
   - arma3
@@ -19,14 +19,14 @@ Kompatibilität: "Arma 3 ✅ · Reforger ❌"
 ```
 ::
 
-Speichert das Loadout jedes Spielers bei Respawn und beim Verlassen des Servers und gibt es ihm bei Respawn und Wiederbeitritt (JIP) zurück.
+Speichert das Loadout jedes Spielers beim Tod und beim Verlassen des Servers und gibt es ihm bei Respawn und Wiederbeitritt (JIP) zurück.
 
 # Benutzung
 
 Läuft automatisch:
 
 - 30 Sekunden nach dem Beitritt wird das erste Loadout gespeichert. Es gilt als **Start-Ausrüstung**.
-- Danach wird nur noch beim Respawn und beim Verlassen des Servers gespeichert.
+- Danach wird nur noch beim Tod und beim Verlassen des Servers gespeichert. Nach dem Respawn hat der Spieler also das, was er beim Tod dabeihatte.
 - Beim Respawn und beim Wiederbeitritt bekommt der Spieler sein zuletzt gespeichertes Loadout.
 - Wer per JIP beitritt, findet an der TTT-Flagge die Mausrad-Aktion **Start-Ausrüstung ausrüsten**.
 
