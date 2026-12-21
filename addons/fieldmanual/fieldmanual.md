@@ -316,7 +316,6 @@ Arma 3 Apex preset, German keyboard.
   - "Lost a lot of blood": 0.9-1.8 l missing, pulse rises, blood pressure falls
   - "Lost a large amount of blood": 1.8-2.4 l missing, may pass out
   - "Lost a fatal amount of blood": over 2.4 l missing, **cardiac arrest**, pulse only returns after fluids
-  - Over 3 l missing: death
   - Before waking: at least back to "Lost some blood"
 - **Easy to forget**
   - Limb with a **tourniquet**: medication and infusions do nothing
