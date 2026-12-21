@@ -1,5 +1,5 @@
 ---
-title: TTT-Mod
+title: TTT-Mod (Arma 3)
 description: Arma 3 Modifikation für das Tactical Training Team
 published: true
 tags:
