@@ -1,7 +1,3 @@
-branches:
-  - master
-  - release-drafter  # for testing edits to this configuration
-
 # The version isn't resolved from PR labels — script_version.hpp and the
 # git tag created at release time are the source of truth. Retitle/retag
 # this draft to match before publishing.
@@ -17,29 +13,32 @@ sort-direction: ascending
 # Removed/Fixed/Security concepts (https://keepachangelog.com/en/1.1.0/).
 categories:
   - title: 'NEU:'
-    labels:
-      - 'changelog/added'
+    when:
+      label: 'changelog/added'
   - title: 'VERÄNDERT:'
-    labels:
-      - 'changelog/changed'
+    when:
+      label: 'changelog/changed'
   - title: 'VERALTET:'
-    labels:
-      - 'changelog/deprecated'
+    when:
+      label: 'changelog/deprecated'
   - title: 'ENTFERNT:'
-    labels:
-      - 'changelog/removed'
+    when:
+      label: 'changelog/removed'
   - title: 'REPARIERT:'
-    labels:
-      - 'changelog/fixed'
+    when:
+      label: 'changelog/fixed'
   - title: 'SICHERHEIT:'
-    labels:
-      - 'changelog/security'
+    when:
+      label: 'changelog/security'
+  # Drops matching PRs before the changelog is built (replaces the old
+  # top-level exclude-labels, removed in release-drafter v8).
+  - type: 'pre-exclude'
+    when:
+      labels:
+        - 'ignore-changelog'
+        - 'tools'
 
-exclude-labels:
-  - 'ignore-changelog'
-  - 'tools'
-
-change-template: '* $TITLE (#$NUMBER) by $AUTHOR'
+change-template: '* $CHANGE_TITLE ($CHANGE_REFERENCE) by $CHANGE_AUTHOR'
 template: |
   _Requires the latest Version of [CBA](https://github.com/CBATeam/CBA_A3) and [ACE](https://github.com/acemod/ACE3)._
 
