@@ -1,15 +1,21 @@
-# Compat FPV Drohnen
+# Compat FPV
 
-## Transportable Drohnen
+Fixes für Ukraine FPV Drone (`FPV_UA`). Lädt nur mit dem Mod, unabhängig davon, ob er mit RHS
+oder CUP genutzt wird - deshalb getrennt von `drone_crafting`, das zusätzlich RHS braucht.
 
-Fügt tragbare Varianten der FPV Drohnen hinzu. Basiert auf <https://github.com/LinkIsGrim/skua-armory/tree/master/addons/portable_drones>.
+## Inventarbilder der FPV-Items
 
-Neue Classnames:
+`FPV_UA` setzt bei allen `UA_Item_*`-Magazinen `picture = ""`. Die Engine sucht dann
+`equip\m\m_<classname>.paa`, das es nicht gibt - jedes Inventar mit solchen Items schreibt
+`Picture ... not found` ins RPT. `CfgMagazines.hpp` gibt den Drohnen-Items (Rahmen, fertige
+Drohnen inkl. LWL-Varianten) die Bilder, die der Mod für seine Drohnen-Fahrzeuge mitbringt
+(`fpv_pic_ca.paa` / `fpv_fiber_pic_ca.paa`). Nutzlast-, Akku- und Spulen-Items bleiben ohne
+Bild, dafür hat der Mod nichts Passendes. Jede Unterklasse setzt `picture = ""` selbst und
+muss deshalb einzeln überschrieben werden.
 
-- `ttt_B_UAFPV_OG7V_AP_CASE`
-- `ttt_B_UAFPV_IED_AP_CASE`
-- `ttt_B_UAFPV_PG7VL_AT_CASE`
-- `ttt_B_UAFPV_RKG_AP_CASE`
+## Abhängigkeiten
+
+- `FPV_UA` (Ukraine FPV Drone, Workshop 3475006113)
 
 ## Maintainer
 

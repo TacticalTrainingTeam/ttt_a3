@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
  * Author: Andx
  * Reacts to CBA registering a new setting (CBA_settings_refreshSetting,
@@ -12,6 +12,8 @@
  *
  * Return Value:
  * None
+ *
+ * Public: No
  */
 
 private _setting = _this;

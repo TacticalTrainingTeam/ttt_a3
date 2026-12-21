@@ -1,4 +1,4 @@
-#include "../script_component.hpp"
+#include "..\script_component.hpp"
 /*
  * Author: Andx
  * Applies this addon's forced value for one setting, but only if that
@@ -14,6 +14,8 @@
  *
  * Return Value:
  * None
+ *
+ * Public: No
  */
 
 params ["_settingLower"];
