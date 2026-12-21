@@ -7,6 +7,88 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* Counterari - Add `ttt_counterari_fnc_addFriendlyArtillery` function and `ttt_counterari_addFriendlyArtillery` event to register artillery for counter-battery fire without a module
+
+### Changed
+
+* Counterari - Change fired artillery rounds to send only the unit and magazine to the server, and skip non-artillery weapons before sending (#657)
+* Counterari - Change "enemy artillery still busy" warning to log once per fire mission instead of once per round
+
+### Deprecated
+
+* Counterari - Deprecate the `ttt_counterari_counterFire` event, use `ttt_counterari_fnc_addFriendlyArtillery` instead
+
+### Fixed
+
+* Counterari - Fix no counter-battery fire when a friendly gun becomes local to a player who joined mid-mission
+
+## [6.3.1] - 2026-11-18
+
+### Added
+
+* Compat RNT - Add BWMod MG3 belts (120 round belt box and belt pouch, also with tracers) to the MG3 tripod (#699) by Andx667
+* Docs - Add user manuals for MG3 tripod, GMW, Milan and M120 (#696) by Andx667
+
+### Changed
+
+* Compat RNT - Change GMW optic to hide the heading readout (#700) by Andx667
+* Compat RNT - Change MG3 tripod mount and disassemble times to fixed values, the CBA settings are removed (#698) by Andx667
+
+### Fixed
+
+* Compat RNT - Fix M120 calling a non-existent disassembly function (#697) by Andx667
+
+## [6.3.0] - 2026-11-18
+
+### Added
+
+* Common - Add seat lock events, a generic map action and an event to remove a backpack from a vehicle cargo (#643) by Andx667
+* Compat BWA3 - Add unlimited load capacity to Dingo 2, Eagle IV, Leopard 2, Multi, Panzerhaubitze 2000 and Puma (#692) by Andx667
+* Compat BWA3 - Add MK30 AP/HE muzzles, more HE damage, adjusted magazine sizes, 1000 round MG5 belt (loaded by the Puma together with the MELLS Spike LR) and better visible P2A1 flares (#649) by Andx667
+* Compat BWA3 - Add Leopard commander optics (Warrior FOV, green TI), reduced optics HUD and driver compass (#647) by Andx667
+* Compat BWA3 - Add Puma config: Warrior optics, default HE ammo, reduced optics HUD, driver compass and map action (#648) by Andx667
+* Compat BWA3 - Add Puma MUSS with louder warning and turret rotation, rear view cameras, missile direction on the radar and vehicle numbers (#648) by Andx667
+* Compat RNT - Add unlimited load capacity to the Marder (#692) by Andx667
+* Compat RNT - Add Milan handling to the Marder (assemble, load and unload from the cargo, reload after every shot, 4 tubes in the cargo) and to the dismounted Milan (tripod assembles an empty Milan, tube is loaded as ammunition) (#691) by Andx667
+* Compat RNT - Add higher commander and loader seats, TOW/MG3 seat switching, automatic camonet and reduced HUD to Wiesel MK20 and TOW (#644) by Andx667
+* Compat RNT - Add Wiesel TOW reloading with Milan tubes by the loader, or by the commander if no loader seat is occupied (#644) by Andx667
+* Compat RNT - Add AP/HE muzzles to the Redd MK20 (#644) by Andx667
+* Compat RNT - Add Marder rear ramp: vehicle is locked while the ramp is closed, open/close actions, "open ramp" Eden attribute, and exit through the hatches (#645) by Andx667
+* Compat RNT - Add higher commander seat, automatic camonet, reduced HUD and Metis Enhanced map action to the Marder (#645) by Andx667
+* Compat RNT - Add Metis Enhanced map action to Fuchs and Wolf (#646) by Andx667
+* Compat RNT - Add turn out/in shortcut to Luchs (#646) by Andx667
+* Compat RNT - Add ACE CSW belt, proxy weapon and magazine groups to the GMW (#646) by Andx667
+* Docs - Add user manuals for Marder and Puma (#693) by Andx667
+* Smoke Launcher - Add smoke launcher firing by gunner and commander with ammo display for Leopard 2, Puma and Marder, plus a MUSS mode with automatic smoke for the Puma, which is the new default (#690) by Andx667
+
+### Changed
+
+* Compat RNT - Change Wiesel MK20 and Wiesel TOW: turrets are stabilized again, the forced `stabilizedInAxes = 0` is removed (#644) by Andx667
+* Compat RNT - Change Marder config: initial zeroing 800 m (#645) by Andx667
+* Compat RNT - Change Fuchs: turrets are stabilized again, the forced `stabilizedInAxes = 0` is removed (#646) by Andx667
+* General - Change public functions to declare typed params (#688) by Andx667
+
+## [6.2.0] - 2026-11-04
+
+### Added
+
+* Drone Crafting - Add FPV drone crafting addon with Eden module and ZEN actions (#675) by Andx667
+
+### Changed
+
+* Common - Change addIntel to use a CBA global event instead of remoteExec (#626) by Andx667
+* Effects - Change storm to send one setSkill event per AI unit (#667) by Andx667
+* General - Fix hemtt warnings (#665) by Andx667
+
+### Fixed
+
+* Compat FPV - Fix missing inventory pictures for FPV drone items (#677) by Andx667
+* Effects - Fix storm JIP event never being removed (#668) by Andx667
+* Effects - Fix storm picking null and dead entities (#670) by Andx667
+* RSR - Remove duplicate CfgDigVehicles configuration (#664) by Andx667
+
 ## [6.1.0] - 2026-10-20
 
 ### Added
