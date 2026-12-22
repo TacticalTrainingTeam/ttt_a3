@@ -7,22 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.4.0] - 2026-12-22
+
 ### Added
 
-* Counterari - Add `ttt_counterari_fnc_addFriendlyArtillery` function and `ttt_counterari_addFriendlyArtillery` event to register artillery for counter-battery fire without a module
+* Counterari - Add `ttt_counterari_fnc_addFriendlyArtillery` function and `ttt_counterari_addFriendlyArtillery` event to register artillery for counter-battery fire without a module (#703) by Andx667
+* Fieldmanual - Add condensed EloKa entry (#704) by Andx667
+* Fieldmanual - Add "Feldhandbuch" item (`ttt_fieldmanual_handbook`) that opens the field manual as a book via ACE self-interaction (#705) by Andx667
+* Fieldmanual - Add KAM medic (Bravo) and doctor (Charlie) quick guides in a new "Sanitätsdienst" chapter (#706) by Andx667
+* Fieldmanual - Add infantry basics (radio, rules of engagement, key bindings) from the pocket card (#707) by Andx667
+* Fieldmanual - Add Marder, Puma, Farben und Markierungen, Konvoi, Milan, GraMaWa, MG3-Lafette, Minensperre, Sprengen, Drohnen and Außenlast entries (#710) by Andx667
+* Performance - Add `performance` addon with setting `ttt_performance_disableRemoteSensors` (default on) that disables remote sensors on player clients (#662) by Andx667
+* W_Shields - Add `ttt_w_shields_fnc_shieldVehicle` to add or remove a vehicle shield on every machine (#713) by Andx667
 
 ### Changed
 
-* Counterari - Change fired artillery rounds to send only the unit and magazine to the server, and skip non-artillery weapons before sending (#657)
-* Counterari - Change "enemy artillery still busy" warning to log once per fire mission instead of once per round
+* cTab - Change `ctab_irl_connect_enabled` so clients can override it, e.g. when the DLL is blocked (#711) by Andx667
+* Counterari - Change fired artillery rounds to send only the unit and magazine to the server, and skip non-artillery weapons before sending (#703) by Andx667
+* Counterari - Change "enemy artillery still busy" warning to log once per fire mission instead of once per round (#703) by Andx667
+* Fieldmanual - Change handbook icon to show the TTT logo (#708) by Andx667
+* Fieldmanual - Change handbook name to "Feldhandbuch" and reopen it on the last selected page (#709) by Andx667
+* Fieldmanual - Change entries to an SOP quick reference with checklists, formats and radio calls, and split the engineer entry into Kampfpionier and EOD (#710) by Andx667
+* MPLS - Change loadout saving to joining, every player death and disconnect, the periodic save every 10 minutes is removed (#712) by Andx667
+* Screenshot Mode - Change cTab reopen wait to `CBA_fnc_waitUntilAndExecute` (#686) by Andx667
 
 ### Deprecated
 
-* Counterari - Deprecate the `ttt_counterari_counterFire` event, use `ttt_counterari_fnc_addFriendlyArtillery` instead
+* Counterari - Deprecate the `ttt_counterari_counterFire` event, use `ttt_counterari_fnc_addFriendlyArtillery` instead (#703) by Andx667
 
 ### Fixed
 
-* Counterari - Fix no counter-battery fire when a friendly gun becomes local to a player who joined mid-mission
+* Compat RNT - Fix MG3 dismantle using an undefined variable (#714) by Andx667
+* Counterari - Fix no counter-battery fire when a friendly gun becomes local to a player who joined mid-mission (#703) by Andx667
+* Effects - Fix condensed breath ZEN module stacking JIP events when placed again (#713) by Andx667
+* Fieldmanual - Fix swapped German airway treatment in Erste Hilfe and the dead wiki link of the helicopter entry (#710) by Andx667
+* MPLS - Fix disconnect save never running on a dedicated server (#712) by Andx667
+* Resupply - Fix players who join later only seeing medical crates (#713) by Andx667
+* Resupply - Fix crates getting too little ammunition when Zeus, spectator or headless client slots are present (#715) by Andx667
+* W_Shields - Fix excessive network traffic from the Eden vehicle shield attribute (#713) by Andx667
 
 ## [6.3.1] - 2026-11-18
 
