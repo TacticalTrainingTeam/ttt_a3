@@ -322,6 +322,7 @@ Arma 3 Apex preset, German keyboard.
   - Tourniquets off once bandaged, **at most 10 minutes**
   - **Suture early**: elastic bandages can reopen after 1-5 minutes
   - **Recovery position** blocks tubes, suction, chest seal, AED and CPR, and ends when carried, dragged or loaded
+  - **AED pads** cannot be attached while CPR is being performed
   - Saline replaces volume only, **no clotting factors**
 - **Handover**
   - Who, KAT, what happened, how long unconscious, treatments (tourniquets, access, medication)
@@ -344,7 +345,7 @@ Arma 3 Apex preset, German keyboard.
 - **Reading the chest**
   - Uneven rise and fall: **pneumothorax**, chest seal, then decompress if it persists
   - **Tension pneumothorax**: decompress immediately
-  - Skin rigid and bruised: **hemothorax**, chest seal, then drain with AAT kit
+  - Skin rigid and bruised: **hemopneumothorax**, chest seal, then drain with AAT kit
 - **Heart rhythm**
   - **VT**: shock and CPR, epinephrine, amiodarone or lidocaine
   - **VF**: shock and CPR, epinephrine or amiodarone
