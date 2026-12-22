@@ -103,7 +103,6 @@ class CfgHints {
         class GVAR(medic_bravo): GVAR(base) {
             logicalOrder = 1;
             displayName = CSTRING(medic_bravo_displayName);
-            displayNameShort = CSTRING(medic_bravo_displayNameShort);
             description = CSTRING(medic_bravo_description);
             tip = "<a href='https://wiki.tacticalteam.de/de/handbuch/nachschubkr%%C3%%A4fte/sanit%%C3%%A4tswesen'>Wiki</a>";
         };
@@ -111,7 +110,6 @@ class CfgHints {
         class GVAR(medic_charlie): GVAR(base) {
             logicalOrder = 2;
             displayName = CSTRING(medic_charlie_displayName);
-            displayNameShort = CSTRING(medic_charlie_displayNameShort);
             description = CSTRING(medic_charlie_description);
             tip = "<a href='https://wiki.tacticalteam.de/de/handbuch/nachschubkr%%C3%%A4fte/sanit%%C3%%A4tswesen'>Wiki</a>";
         };
