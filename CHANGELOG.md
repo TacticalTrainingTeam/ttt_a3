@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 * Counterari - Fix no counter-battery fire when a friendly gun becomes local to a player who joined mid-mission
+* Counterari - Fix artillery without ammo not being skipped in a fire mission
+* Effects - Fix empty tooltip of the storm type
 
 ## [6.3.1] - 2026-11-18
 

@@ -37,7 +37,7 @@ private _missing = [];
     private _available = [_container, _class, _type] call FUNC(countCargo);
     private _possible = floor (_available / _count);
 
-    if (_craftable == -1 || {_possible < _craftable}) then {
+    if (_craftable == -1 || _possible < _craftable) then {
         _craftable = _possible;
     };
 
