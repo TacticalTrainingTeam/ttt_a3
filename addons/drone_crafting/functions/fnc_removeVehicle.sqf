@@ -25,7 +25,7 @@ if (!isServer) exitWith {
     [QGVAR(removeVehicle), [_vehicle]] call CBA_fnc_serverEvent;
 };
 
-GVAR(vehicles) = GVAR(vehicles) select {alive _x && {_x != _vehicle}};
+GVAR(vehicles) = GVAR(vehicles) select {alive _x && _x != _vehicle};
 publicVariable QGVAR(vehicles);
 
 INFO_2("Supply vehicle removed: %1 (%2)",_vehicle,typeOf _vehicle);

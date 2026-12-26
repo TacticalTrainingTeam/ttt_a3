@@ -46,7 +46,7 @@ if (_tracking && {
     !alive player
     || {isNull _trackedUav}
     || {!alive _trackedUav}
-    || {!(isNull _currentUav) && {_currentUav != _trackedUav}}           // player connected to a different UAV than the one we're tracking
+    || {!(isNull _currentUav) && _currentUav != _trackedUav}           // player connected to a different UAV than the one we're tracking
     || {_connected && {isNull _currentUav}}                              // manual disconnect while still in range - don't fight it
 }) then {
     [] call FUNC(stopTracking);

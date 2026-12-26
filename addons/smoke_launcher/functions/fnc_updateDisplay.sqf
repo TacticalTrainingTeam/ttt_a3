@@ -50,7 +50,7 @@ _ctrlAmmo ctrlShow true;
 
 private _smokeLauncher = [typeOf _vehicle] call FUNC(getSmokeLauncher);
 
-private _targetColor = if ([_vehicle] call FUNC(canFireSmoke) && {GVAR(lastFireSuccess)}) then {
+private _targetColor = if ([_vehicle] call FUNC(canFireSmoke) && GVAR(lastFireSuccess)) then {
     _display getVariable [QGVAR(textColor), [1, 1, 1, 1]]
 } else {
     [0.9, 0, 0, 1]

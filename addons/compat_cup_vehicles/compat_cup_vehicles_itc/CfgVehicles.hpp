@@ -94,7 +94,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -137,7 +137,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};
@@ -180,7 +180,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -223,7 +223,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};
@@ -266,7 +266,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -309,7 +309,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};
@@ -352,7 +352,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -395,7 +395,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};
@@ -438,7 +438,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -481,7 +481,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};
@@ -524,7 +524,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -567,7 +567,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};
@@ -610,7 +610,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230hex_12rnd"};
@@ -653,7 +653,7 @@ class CfgVehicles {
             class MainTurret: MainTurret {
                 turretInfoType = "ITC_Land_RscGunnerSightMLRS";
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
 
                 weapons[] = {"itc_land_cup_weap_mrls230"};
                 magazines[] = {"itc_land_m230pgm_12rnd"};

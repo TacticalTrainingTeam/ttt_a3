@@ -22,7 +22,6 @@ params ["_unit", "_hitPoint", "_addDamage"];
 
 //get current HitPoint damage and target HitPoint Lists
 private _currDamage = _unit getHitPointDamage _hitPoint;
-private _unitRegHPs = _unit getVariable QGVAR(allRegHP);
 private _unitCritHPs = _unit getVariable QGVAR(allCritHP);
 
 if (_hitPoint == "hithull") then {

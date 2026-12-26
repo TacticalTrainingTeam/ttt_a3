@@ -67,7 +67,7 @@ class CfgVehicles {
                     mag_4("itc_land_pzh2000lgm")
                 };
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
             };
         };
         class AnimationSources: AnimationSources {};
@@ -119,7 +119,7 @@ class CfgVehicles {
                     mag_4("itc_land_pzh2000lgm")
                 };
                 lockWhenVehicleSpeed= 5;
-                maxHorizontalRotSpeed = "((360/30)/45)";
+                maxHorizontalRotSpeed = ((360/30)/45);
             };
         };
         class AnimationSources: AnimationSources {};

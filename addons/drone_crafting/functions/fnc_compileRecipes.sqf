@@ -56,7 +56,7 @@ private _categoryRecipes = createHashMap;
             ([_rawClass] call FUNC(getCargoType)) params ["_class", "_type"];
 
             // Only magazines and items can be counted and removed exactly (fnc_craft.sqf)
-            if (!(_type in ["magazine", "item"]) || {_count < 1}) then {
+            if (!(_type in ["magazine", "item"]) || _count < 1) then {
                 WARNING_3("Recipe %1 skipped: invalid ingredient %2 x%3",_recipeId,_rawClass,_count);
                 _isValid = false;
             } else {

@@ -4,7 +4,7 @@
 if (!hasInterface) exitWith {};
 
 //Register Keybind
-private _keybind = [
+[
     ELSTRING(main,TacticalTrainingTeam),
     "SwitchChat",
     [LSTRING(chatKeybindName),LSTRING(chatKeybindTooltip)],

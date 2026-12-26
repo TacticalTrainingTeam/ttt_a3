@@ -56,8 +56,8 @@ if !(_magazine in (getArtilleryAmmo [_ownArty])) exitWith {WARNING_2("Magazine %
 
 //This specific enemy group is already resolving an earlier fire mission.
 //Every further friendly round lands here until it is done, so only warn once per fire mission instead of once per round.
-if ({_x getVariable [QGVAR(busy), false]} count _enemyArtyArray > 0) exitWith {
-    if ({_x getVariable [QGVAR(busyWarned), false]} count _enemyArtyArray == 0) then {
+if (_enemyArtyArray findIf {_x getVariable [QGVAR(busy), false]} != -1) exitWith {
+    if (_enemyArtyArray findIf {_x getVariable [QGVAR(busyWarned), false]} == -1) then {
         WARNING_1("Enemy artillery synced to %1 is still busy with a previous fire mission, ignoring further rounds until it is done",_ownArty);
         {_x setVariable [QGVAR(busyWarned), true];} forEach _enemyArtyArray;
     };
