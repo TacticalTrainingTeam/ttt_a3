@@ -2,7 +2,7 @@ class GVAR(handbookDisplay) {
     idd = -1;
     movingEnable = 0;
     enableSimulation = 1;
-    onLoad = QUOTE(_this call FUNC(onHandbookLoad));
+    onLoad = QUOTE(call FUNC(onHandbookLoad));
 
     class controls {
         class Browser {

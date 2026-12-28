@@ -36,7 +36,7 @@ if ((!hasInterface && {!isServer}) || _isZeus || _player in _playersInSpectator)
 // loadoutNamespace is created and broadcast once by the server at mission start; on the (rare)
 // chance this runs before a client has received it, retry once instead of hitting
 // "Reserved variable in expression" (setVariable on a nil namespace) and silently losing the save
-if (isNil QGVAR(loadoutNamespace) && {_isRetry}) exitWith {
+if (isNil QGVAR(loadoutNamespace) && _isRetry) exitWith {
     ERROR_1("loadoutNamespace unavailable, could not save loadout for %1",_player);
     false
 };

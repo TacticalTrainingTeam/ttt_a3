@@ -62,8 +62,8 @@
             <German>Schneesturm</German>
         </Key>
         <Key ID="STR_ttt_Effects_stormModule_stormType_tooltip">
-            <English></English>
-            <German></German>
+            <English>Should it be a sandstorm or a snowstorm.</English>
+            <German>Soll es ein Sandsturm oder ein Schneesturm sein.</German>
         </Key>
         <Key ID="STR_ttt_Effects_stormModule_walk_displayName">
             <English>Limit movement speed</English>

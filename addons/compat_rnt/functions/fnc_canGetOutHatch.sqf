@@ -32,5 +32,5 @@ private _isInTurret = switch (_hatch) do {
 };
 
 alive _vehicle &&
-{_isInTurret} &&
+_isInTurret &&
 {isTurnedOut _player}

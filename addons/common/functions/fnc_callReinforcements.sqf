@@ -81,7 +81,7 @@ if (count _infantryList > _CrewNetto) then
 {
     _infantryList resize _CrewNetto;
     private _infantryToDelete = (units _infantryGroup) - _infantryList;
-    {deleteVehicle _x} forEach _infantryToDelete;
+    deleteVehicle _infantryToDelete;
 };
 
 // switch group behaviour
@@ -140,7 +140,7 @@ if ((_rpBehaviour == 1) && (_vehicle isKindOf "Air") && !([_vehicle] call zen_co
 //create invisible helipad if needed
 if ((_rpBehaviour == 0) && (_vehicle isKindOf "Air") && (nearestObjects [_rpPos, ["Land_HelipadEmpty_F"], 5] isNotEqualTo [])) then
 {
-    private _h_pad = "Land_HelipadEmpty_F" createVehicle _rpPos;
+    "Land_HelipadEmpty_F" createVehicle _rpPos;
 };
 
 // create a RP waypoint for deploying the units
@@ -183,7 +183,7 @@ if (_vehicle isKindOf "Air") then
 {
     private _vehicleReturnWp = _vehicleGroup addWaypoint [_spPos, 0,3];
     _vehicleReturnWp setWaypointTimeout [2,2,2]; // Let the unit stop before being despawned.
-    _vehicleReturnWp setWaypointStatements ["true", "deleteVehicle (vehicle this); {deleteVehicle _x} foreach thisList;"];
+    _vehicleReturnWp setWaypointStatements ["true", "deleteVehicle (vehicle this); deleteVehicle thisList;"];
 } else {
     switch (_rpBehaviour) do
     {
@@ -191,7 +191,7 @@ if (_vehicle isKindOf "Air") then
         {
             private _vehicleExitWp = _vehicleGroup addWaypoint [_spPos, 0,3];
             _vehicleExitWp setWaypointTimeout [2,2,2]; // Let the unit stop before being despawned.
-            _vehicleExitWp setWaypointStatements ["true", "deleteVehicle (vehicle this); {deleteVehicle _x} foreach thisList;"];
+            _vehicleExitWp setWaypointStatements ["true", "deleteVehicle (vehicle this); deleteVehicle thisList;"];
         };
         case 1: // Attack after Unload
         {

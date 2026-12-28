@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [6.4.0] - 2026-12-22
+## [6.4.0] - 2026-12-28
 
 ### Added
 
@@ -39,12 +39,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Compat RNT - Fix MG3 dismantle using an undefined variable (#714) by Andx667
 * Counterari - Fix no counter-battery fire when a friendly gun becomes local to a player who joined mid-mission (#703) by Andx667
+* Counterari - Fix artillery without ammo not being skipped in a fire mission (#720) by Andx667
 * Effects - Fix condensed breath ZEN module stacking JIP events when placed again (#713) by Andx667
+* Effects - Fix empty tooltip of the storm type (#720) by Andx667
 * Fieldmanual - Fix swapped German airway treatment in Erste Hilfe and the dead wiki link of the helicopter entry (#710) by Andx667
 * MPLS - Fix disconnect save never running on a dedicated server (#712) by Andx667
 * Resupply - Fix players who join later only seeing medical crates (#713) by Andx667
 * Resupply - Fix crates getting too little ammunition when Zeus, spectator or headless client slots are present (#715) by Andx667
 * W_Shields - Fix excessive network traffic from the Eden vehicle shield attribute (#713) by Andx667
+
+### Removed
+
+* Compat ACRE - Remove the addon and its Arsenal radio tab; the tab is provided by newer ACRE2 releases (#591) by Andx667
 
 ## [6.3.1] - 2026-11-18
 

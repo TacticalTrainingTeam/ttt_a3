@@ -43,7 +43,7 @@ params [
 if (_enemyArtyArray isEqualTo []) exitWith {WARNING_1("No artillery left to fire at %1",_artiTarget); false};
 
 //Skip if this specific group of guns is still resolving an earlier fire mission
-if ({_x getVariable [QGVAR(busy), false]} count _enemyArtyArray > 0) exitWith {WARNING_1("Artillery synced to fire at %1 is still busy with a previous fire mission",_artiTarget); false};
+if (_enemyArtyArray findIf {_x getVariable [QGVAR(busy), false]} != -1) exitWith {WARNING_1("Artillery synced to fire at %1 is still busy with a previous fire mission",_artiTarget); false};
 
 private _ammo = "";
 //Get enemy ari ammo
