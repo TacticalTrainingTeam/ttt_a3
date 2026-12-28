@@ -26,7 +26,7 @@ params [
     ["_count", 1, [0]]
 ];
 
-if (isNull _container || {_count < 1}) exitWith {};
+if (isNull _container || _count < 1) exitWith {};
 
 switch (_type) do {
     case "magazine": {_container addMagazineCargoGlobal [_class, _count]};

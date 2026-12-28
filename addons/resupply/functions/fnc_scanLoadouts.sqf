@@ -59,14 +59,19 @@ if (!isServer) exitWith {};
 
 // Wait for initial player wave to finish loading
 [{
-    private _players = allPlayers;
+    // allPlayers also returns virtual entities (Zeus, spectator, headless client). They carry
+    // nothing but sit in their own groups, so they would only inflate the group divisor below.
+    // HeadlessClient_F is checked on its own in case a mod doesn't inherit it from VirtualMan_F.
+    private _players = allPlayers select {
+        !(_x isKindOf "VirtualMan_F") && {!(_x isKindOf "HeadlessClient_F")}
+    };
     private _playerCount = count _players;
 
     if (_playerCount == 0) exitWith {
         INFO("No players found during loadout scan");
         GVAR(db) = createHashMap;
         GVAR(db_init) = true;
-        [QGVAR(dbUpdated), [[]]] call CBA_fnc_globalEvent;
+        [QGVAR(dbUpdated), [[]], QGVAR(dbUpdated)] call CBA_fnc_globalEventJIP;
         [QGVAR(dbReady), []] call CBA_fnc_localEvent;
     };
 
@@ -80,9 +85,15 @@ if (!isServer) exitWith {};
         private _grp = group _x;
         _groups pushBackUnique _grp;
 
+        // magazinesAmmoFull lists every magazine once, including the ones loaded into a weapon
+        // (magazines leaves those out). A magazine loaded into a disposable launcher is skipped:
+        // the launcher is stocked as a whole weapon below and already comes with it.
         {
-            _magAcc set [_x, (_magAcc getOrDefault [_x, 0]) + 1];
-        } forEach (magazines _x);
+            _x params ["_magazineClass", "", "_loaded", "", "_location"];
+            if (!_loaded || {[_location] call FUNC(resolveDisposableLauncher) isEqualTo ""}) then {
+                _magAcc set [_magazineClass, (_magAcc getOrDefault [_magazineClass, 0]) + 1];
+            };
+        } forEach (magazinesAmmoFull _x);
 
         // Medical items are excluded here - they already have their own
         // dedicated crates (medical_alpha/bravo/charlie), so counting them
@@ -161,7 +172,9 @@ if (!isServer) exitWith {};
     // nothing to fill them without a round trip to the server. HashMaps
     // aren't natively network-transparent, so it's flattened to an array of
     // [key, value] pairs and rebuilt with createHashMapFromArray on the client.
-    [QGVAR(dbUpdated), [GVAR(db) toArray false]] call CBA_fnc_globalEvent;
+    // JIP with a fixed ID: late joiners get the database too, and a rebuild replaces
+    // the queued copy instead of adding another one.
+    [QGVAR(dbUpdated), [GVAR(db) toArray false], QGVAR(dbUpdated)] call CBA_fnc_globalEventJIP;
 
     // Local, server-only signal for mission scripts that want to call
     // spawnCrate as soon as it's safe to do so, without listening to the

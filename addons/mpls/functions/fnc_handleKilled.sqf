@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Authors: Andx
- * Handles the loadout save if a player respawns manually.
+ * Saves the player's loadout on death, whoever killed them, so the respawn restores what they carried.
  *
  * Arguments:
  * 0: Unit that got killed <OBJECT>
@@ -17,8 +17,10 @@
  * Public: No
  */
 
-params ["_unit", "_killer", "_instigator", ""];
+params ["_unit", "", "", ""];
 
-if (_unit == _killer || _unit == _instigator) then {
-    [_unit, getPlayerUID _unit] call FUNC(saveLoadout);
-};
+// The XEH fires for every CAManBase where it is local, AI included; AI has no UID to save under.
+// On the player's own machine `player` still points to the body inside the Killed EH.
+if (_unit isNotEqualTo player) exitWith {};
+
+[_unit, getPlayerUID _unit] call FUNC(saveLoadout);

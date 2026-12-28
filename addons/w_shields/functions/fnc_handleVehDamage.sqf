@@ -14,10 +14,7 @@
 params ["_unit", "_selection", "_damage", "_source", "_projectile", "_hitIndex", "_instigator", "_hitPoint", "_directHit", "_context"];
 
 //gather relevant arrays and variables
-private _unitRegHPs = _unit getVariable QGVAR(allRegHP);
-private _unitCritHPs = _unit getVariable QGVAR(allCritHP);
 private _hitHash = _unit getVariable QGVAR(hitHash);
-private _unitRegHPsC = count _unitRegHPs;
 
 // get current hitpoint damage to return at the end of the script
 private _currDamage = if (_context == 0) then {
@@ -87,7 +84,7 @@ if (_currHash isEqualTo []) then {
 
                     {
                         private _currDamage = _unit getHitPointDamage _X;
-                        private _maxDmg = [0.65, 1] select ((_currDamage >= 0.33) && {_currDamage < 0.66});
+                        private _maxDmg = [0.65, 1] select ((_currDamage >= 0.33) && _currDamage < 0.66);
                         private _hpDamage = (_currDamage + _excessDmg) min _maxDmg;
 
                         //special effects for engine

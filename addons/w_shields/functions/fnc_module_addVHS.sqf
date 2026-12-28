@@ -22,9 +22,12 @@ params ["_logic"];
 private _target = attachedTo _logic;
 deleteVehicle _logic;
 
+// Module placed on empty ground: nothing to shield
+if (isNull _target) exitWith { [LLSTRING(hintNoVehicle)] call ace_zeus_fnc_showMessage; };
+
 if (_target getVariable [QGVAR(hasVHS), false]) exitWith { [LLSTRING(hintAlreadyShielded)] call ace_zeus_fnc_showMessage; };
 
-[QGVAR(addVehicleShield), [_target]] call CBA_fnc_globalEventJIP;
+[_target] call FUNC(shieldVehicle);
 
 //Shown locally, not from the broadcasted event - ace_zeus_fnc_showMessage only renders on the machine with the curator display open
 [LLSTRING(hintVehicleShieldAdded)] call ace_zeus_fnc_showMessage;

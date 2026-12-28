@@ -21,18 +21,18 @@ class RscFrameworkTeleporter {
     class Background: RscFrameworkBackground {
         x = QUOTE(MIDX - 7.5 * CELLW);
         y = QUOTE(MIDY - 8 * CELLH);
-        w = QUOTE(15 * CELLW);
-        h = QUOTE(16 * CELLH);
+        w = 15 * CELLW;
+        h = 16 * CELLH;
     };
 
     class ListPlayers: RscListBox {
         idc = 10;
         x = QUOTE(MIDX - 7 * CELLW);
         y = QUOTE(MIDY - 7.5 * CELLH);
-        w = QUOTE(14 * CELLW);
-        h = QUOTE(12 * CELLH);
-        sizeEx = QUOTE(SIZEEX);
-        rowHeight = QUOTE(CELLH);
+        w = 14 * CELLW;
+        h = 12 * CELLH;
+        sizeEx = SIZEEX;
+        rowHeight = CELLH;
         onLBSelChanged = QUOTE(call FUNC(onListPlayersSelChanged));
     };
 
@@ -40,10 +40,10 @@ class RscFrameworkTeleporter {
         idc = 20;
         x = QUOTE(MIDX - 7 * CELLW);
         y = QUOTE(MIDY + 5 * CELLH);
-        w = QUOTE(14 * CELLW);
-        h = QUOTE(1 * CELLH);
-        wholeHeight = QUOTE(5 * CELLH);
-        sizeEx = QUOTE(SIZEEX);
+        w = 14 * CELLW;
+        h = 1 * CELLH;
+        wholeHeight = 5 * CELLH;
+        sizeEx = SIZEEX;
         onLBSelChanged = QUOTE(call FUNC(onListOptionsSelChanged));
     };
 
@@ -51,10 +51,10 @@ class RscFrameworkTeleporter {
         idc = 30;
         x = QUOTE(MIDX - 7 * CELLW);
         y = QUOTE(MIDY + 6.5 * CELLH);
-        w = QUOTE(14 * CELLW);
-        h = QUOTE(1 * CELLH);
+        w = 14 * CELLW;
+        h = 1 * CELLH;
         shadow = 0;
-        sizeEx = QUOTE(SIZEEX);
+        sizeEx = SIZEEX;
         text = "Teleportieren";
         onButtonClick = QUOTE(call FUNC(onButtonTeleportClick));
     };

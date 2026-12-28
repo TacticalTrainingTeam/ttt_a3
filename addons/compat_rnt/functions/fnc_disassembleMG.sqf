@@ -38,7 +38,6 @@ playSound "ACE_BarrelSwap";
             _x params ["_magazineClass", "_ammoCount"];
 
             [_player, _magazineClass, _ammoCount, true] call CBA_fnc_addMagazine;
-            _target removeMagazinesTurret [_magazineClass, [0]];
         } forEach (magazinesAmmo [_mg3Static, false]);
 
         private _weaponHolders = nearestObjects [_player, ["WeaponHolder"], 2, true];
