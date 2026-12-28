@@ -30,14 +30,14 @@ private _allShots = 0;
 
 {
     //Only run if artillery is alive and has crew
-    if ((alive _x) and ({alive _x} count crew _x > 0)) then
+    if ((alive _x) and (crew _x findIf {alive _x} != -1)) then
     {
-        _allShots = _allShots + _rounds;
-
         //Get the right ammo, ever artillery should have HE at first magazine
         //Doesent work for mortar with ACE
-        private _ammo = getArtilleryAmmo [_x] select 0;
-        if (_ammo == [""]) then {continue;}; //Ari has no ammo left, lets skip
+        private _ammo = getArtilleryAmmo [_x] param [0, ""];
+        if (_ammo == "") then {continue;}; //Ari has no ammo left, lets skip
+
+        _allShots = _allShots + _rounds;
 
         //Call the firemission function random delayed for each Arty via CBA
         [

@@ -11,5 +11,5 @@ class RscFrameworkBackground: RscFrameworkStatic {
 };
 class RscFrameworkLabel: RscFrameworkStatic {
     colorText[] = {1, 1, 1, 1};
-    sizeEx = QUOTE(SIZEEX);
+    sizeEx = SIZEEX;
 };

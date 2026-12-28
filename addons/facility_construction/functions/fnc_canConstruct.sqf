@@ -23,7 +23,7 @@ private _legacyVar = _context getOrDefault ["legacyHasFacilityVar", ""];
 // Mission makers may still have the pre-refactor per-addon variable name (e.g.
 // ttt_medic_vehicle_hasTent) set in a unit's init field. Once the framework has written the
 // current variable name itself, that always takes priority - this is only a first-read fallback.
-if (isNil {_target getVariable _hasFacilityVar} && {_legacyVar != ""} && {!isNil {_target getVariable _legacyVar}}) exitWith {
+if (isNil {_target getVariable _hasFacilityVar} && _legacyVar != "" && {!isNil {_target getVariable _legacyVar}}) exitWith {
     _target getVariable [_legacyVar, true]
 };
 

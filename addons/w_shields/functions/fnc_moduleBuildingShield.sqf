@@ -158,7 +158,7 @@ switch _mode do
     {
 
         //remove 'Draw3D' eh if last module is removed
-        private _modules = (all3DENEntities param [3,[]]) select {typeOf _x == QGVAR(buildingShield) && {_x != _module}};
+        private _modules = (all3DENEntities param [3,[]]) select {typeOf _x == QGVAR(buildingShield) && _x != _module};
         if (_modules isEqualTo []) then
         {
             private _ehDraw3D = missionNamespace getVariable [QGVAR(ModulebuildingShield_ehDraw3D),-1];
@@ -207,7 +207,7 @@ switch _mode do
         _buildings = _buildings select {_x distance2D _module < DISTANCE_DETECTION};
 
         //filter out buildings that are already managed by other 'EditTerrainObject' modules
-        _buildings = _buildings select {private _m = GET_OBJVAR(_x,"#managedByW",objNull); isNull _m || {_module == _m}};
+        _buildings = _buildings select {private _m = GET_OBJVAR(_x,"#managedByW",objNull); isNull _m || _module == _m};
 
         //use 1st object
         private _selected = _buildings param [0,objNull];

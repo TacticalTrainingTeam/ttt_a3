@@ -74,7 +74,7 @@ private _particleThree = "#particlesource" createVehicleLocal (player modelToWor
         params ["_args", "_pfhId"];
         _args params ["_end"];
         if (time >= (_end - 15)) exitWith {[_pfhId] call CBA_fnc_removePerFrameHandler;};
-        private _wind = playSound (selectRandom ["wind_1","wind_2","wind_3","wind_4","wind_5"]);
+        playSound (selectRandom ["wind_1","wind_2","wind_3","wind_4","wind_5"]);
         if (selectRandomWeighted [true, 40, false, 60]) then {addCamShake [0.35, 20, 25];};        // random camshake
     },
     11.2,                                                                                        //duration of all files is 11.1198 seconds
@@ -85,9 +85,7 @@ private _particleThree = "#particlesource" createVehicleLocal (player modelToWor
 [
     {
         params ["_particleOne", "_particleTwo", "_particleThree"];
-        {
-            deleteVehicle _x;
-        } forEach [_particleOne, _particleTwo, _particleThree];
+        deleteVehicle [_particleOne, _particleTwo, _particleThree];
     },
     [_particleOne, _particleTwo, _particleThree],
     (_durationDuststorm - 30)
